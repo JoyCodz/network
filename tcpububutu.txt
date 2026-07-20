@@ -1,0 +1,314 @@
+TCP SOCKET PROGRAMMING (UBUNTU / VIRTUALBOX)
+
+----------------------------------------------------
+STEP 1: Open Terminal
+----------------------------------------------------
+
+Press:
+
+Ctrl + Alt + T
+
+----------------------------------------------------
+STEP 2: Create a Folder
+----------------------------------------------------
+
+mkdir CN
+cd CN
+
+Check current directory:
+
+pwd
+
+List files:
+
+ls
+
+----------------------------------------------------
+STEP 3: Create TCP Server File
+----------------------------------------------------
+
+nano tcp_server.c
+
+Paste the following code:
+
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include<unistd.h>
+#include<arpa/inet.h>
+
+int main()
+{
+    int server_fd, new_socket;
+    struct sockaddr_in address;
+    int addrlen = sizeof(address);
+    char buffer[1024] = {0};
+
+    server_fd = socket(AF_INET, SOCK_STREAM, 0);
+
+    if(server_fd == -1)
+    {
+        printf("Socket Creation Failed\n");
+        return 1;
+    }
+
+    address.sin_family = AF_INET;
+    address.sin_addr.s_addr = INADDR_ANY;
+    address.sin_port = htons(8080);
+
+    bind(server_fd, (struct sockaddr *)&address, sizeof(address));
+
+    listen(server_fd, 3);
+
+    printf("Server Waiting...\n");
+
+    new_socket = accept(server_fd,
+                        (struct sockaddr *)&address,
+                        (socklen_t*)&addrlen);
+
+    read(new_socket, buffer, sizeof(buffer));
+
+    printf("Client Message: %s\n", buffer);
+
+    char *msg = "Message Received";
+
+    send(new_socket, msg, strlen(msg), 0);
+
+    close(new_socket);
+    close(server_fd);
+
+    return 0;
+}
+
+----------------------------------------------------
+STEP 4: Save the File
+----------------------------------------------------
+
+Press
+
+Ctrl + O
+
+Press Enter
+
+Press
+
+Ctrl + X
+
+----------------------------------------------------
+STEP 5: Create TCP Client File
+----------------------------------------------------
+
+nano tcp_client.c
+
+Paste the following code:
+
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include<unistd.h>
+#include<arpa/inet.h>
+
+int main()
+{
+    int sock;
+    struct sockaddr_in server_addr;
+    char buffer[1024] = {0};
+
+    sock = socket(AF_INET, SOCK_STREAM, 0);
+
+    server_addr.sin_family = AF_INET;
+    server_addr.sin_port = htons(8080);
+
+    inet_pton(AF_INET, "127.0.0.1",
+              &server_addr.sin_addr);
+
+    connect(sock,
+            (struct sockaddr *)&server_addr,
+            sizeof(server_addr));
+
+    char *msg = "Hello Server";
+
+    send(sock, msg, strlen(msg), 0);
+
+    read(sock, buffer, sizeof(buffer));
+
+    printf("Server Reply: %s\n", buffer);
+
+    close(sock);
+
+    return 0;
+}
+
+----------------------------------------------------
+STEP 6: Save the File
+----------------------------------------------------
+
+Ctrl + O
+
+Press Enter
+
+Ctrl + X
+
+----------------------------------------------------
+STEP 7: Compile the Programs
+----------------------------------------------------
+
+gcc tcp_server.c -o tcp_server
+
+gcc tcp_client.c -o tcp_client
+
+----------------------------------------------------
+STEP 8: Check Files
+----------------------------------------------------
+
+ls
+
+Output:
+
+tcp_server
+tcp_server.c
+tcp_client
+tcp_client.c
+
+----------------------------------------------------
+STEP 9: Run the Server
+----------------------------------------------------
+
+Open Terminal 1
+
+cd CN
+
+Run:
+
+./tcp_server
+
+Output:
+
+Server Waiting...
+
+Leave this terminal open.
+
+----------------------------------------------------
+STEP 10: Run the Client
+----------------------------------------------------
+
+Open another terminal
+
+Ctrl + Alt + T
+
+Go to folder
+
+cd CN
+
+Run
+
+./tcp_client
+
+----------------------------------------------------
+OUTPUT
+----------------------------------------------------
+
+SERVER
+
+Server Waiting...
+Client Message: Hello Server
+
+CLIENT
+
+Server Reply: Message Received
+
+----------------------------------------------------
+IMPORTANT UBUNTU COMMANDS
+----------------------------------------------------
+
+Create Folder
+
+mkdir CN
+
+Go to Folder
+
+cd CN
+
+List Files
+
+ls
+
+Current Directory
+
+pwd
+
+Create/Edit File
+
+nano filename.c
+
+Compile
+
+gcc filename.c -o filename
+
+Run
+
+./filename
+
+Clear Screen
+
+clear
+
+Delete File
+
+rm filename
+
+----------------------------------------------------
+TCP FLOW
+----------------------------------------------------
+
+SERVER
+
+socket()
+↓
+bind()
+↓
+listen()
+↓
+accept()
+↓
+read()
+↓
+send()
+↓
+close()
+
+CLIENT
+
+socket()
+↓
+connect()
+↓
+send()
+↓
+read()
+↓
+close()
+
+----------------------------------------------------
+EXAM COMMANDS
+----------------------------------------------------
+
+mkdir CN
+
+cd CN
+
+nano tcp_server.c
+
+nano tcp_client.c
+
+gcc tcp_server.c -o tcp_server
+
+gcc tcp_client.c -o tcp_client
+
+./tcp_server
+
+(Open another terminal)
+
+cd CN
+
+./tcp_client

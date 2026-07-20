@@ -1,0 +1,138 @@
+===========================================
+FIREWALL USING ACL IN PACKET TRACER
+===========================================
+
+Aim:
+Configure a Firewall using Access Control List (ACL) to block traffic from one PC to another.
+
+===========================================
+Topology
+===========================================
+
+PC0 -------- Switch -------- Router -------- Switch -------- PC1
+
+===========================================
+IP Addressing
+===========================================
+
+PC0
+IP Address : 192.168.1.2
+Subnet Mask : 255.255.255.0
+Gateway : 192.168.1.1
+
+PC1
+IP Address : 192.168.2.2
+Subnet Mask : 255.255.255.0
+Gateway : 192.168.2.1
+
+Router
+
+FastEthernet0/0
+IP Address : 192.168.1.1
+Subnet Mask : 255.255.255.0
+
+FastEthernet0/1
+IP Address : 192.168.2.1
+Subnet Mask : 255.255.255.0
+
+===========================================
+Router Configuration
+===========================================
+
+Router> enable
+
+Router# configure terminal
+
+Router(config)# interface fa0/0
+Router(config-if)# ip address 192.168.1.1 255.255.255.0
+Router(config-if)# no shutdown
+Router(config-if)# exit
+
+Router(config)# interface fa0/1
+Router(config-if)# ip address 192.168.2.1 255.255.255.0
+Router(config-if)# no shutdown
+Router(config-if)# exit
+
+===========================================
+Create Firewall (ACL)
+===========================================
+
+Block PC0 from accessing PC1
+
+Router(config)# access-list 100 deny ip host 192.168.1.2 host 192.168.2.2
+
+Router(config)# access-list 100 permit ip any any
+
+Router(config)# interface fa0/0
+
+Router(config-if)# ip access-group 100 in
+
+Router(config-if)# exit
+
+Router(config)# end
+
+Router# write
+
+===========================================
+Verification
+===========================================
+
+PC0
+
+Desktop
+→ Command Prompt
+
+ping 192.168.2.2
+
+Result:
+Request Timed Out
+(Ping Blocked)
+
+-------------------------------------------
+
+PC1
+
+Desktop
+→ Command Prompt
+
+ping 192.168.1.2
+
+Result:
+Reply from 192.168.1.2
+(Ping Successful)
+
+===========================================
+Viva Questions
+===========================================
+
+What is Firewall?
+
+A Firewall is a network security device that filters incoming and outgoing network traffic according to predefined security rules.
+
+What is ACL?
+
+ACL (Access Control List) is a set of rules used to permit or deny network traffic.
+
+Types of ACL
+
+1. Standard ACL
+2. Extended ACL
+
+Advantages
+
+• Improves network security
+• Blocks unauthorized access
+• Controls traffic flow
+• Protects network resources
+
+===========================================
+Expected Output
+===========================================
+
+PC0 ----X----> PC1 (Blocked)
+
+PC1 ---------> PC0 (Allowed)
+
+===========================================
+End of Program
+===========================================

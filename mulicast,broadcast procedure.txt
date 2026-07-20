@@ -1,0 +1,123 @@
+Q4. Broadcast and Multicast Communication using UDP Sockets
+
+==========================================================
+PART A : UDP BROADCAST
+==========================================================
+
+Step 1: Create a file named broadcast_sender.c
+
+Paste the following code.
+
+<sender code>
+
+Step 2: Save the file.
+
+Step 3: Create another file named broadcast_receiver.c
+
+Paste the following code.
+
+<receiver code>
+
+Step 4: Save the file.
+
+Step 5: Open Ubuntu Terminal.
+
+Go to the folder where both files are saved.
+
+Example:
+
+cd Desktop/CN
+
+Step 6: Compile the sender program.
+
+gcc broadcast_sender.c -o sender
+
+Step 7: Compile the receiver program.
+
+gcc broadcast_receiver.c -o receiver
+
+Step 8: Open Terminal 1 and run receiver.
+
+./receiver
+
+Receiver waits for the message.
+
+Step 9: Open Terminal 2 and run sender.
+
+./sender
+
+Enter message.
+
+Hello Everyone
+
+Press Enter.
+
+Step 10: Output
+
+Receiver displays
+
+Received Broadcast Message :
+Hello Everyone
+
+==========================================================
+PART B : UDP MULTICAST
+==========================================================
+
+Step 1: Create a file named multicast_sender.c
+
+Paste the following code.
+
+<sender code>
+
+Step 2: Save the file.
+
+Step 3: Create another file named multicast_receiver.c
+
+Paste the following code.
+
+<receiver code>
+
+Step 4: Save the file.
+
+Step 5: Compile sender.
+
+gcc multicast_sender.c -o sender
+
+Step 6: Compile receiver.
+
+gcc multicast_receiver.c -o receiver
+
+Step 7: Run receiver first.
+
+./receiver
+
+Step 8: Run sender.
+
+./sender
+
+Enter message.
+
+Welcome to CN Lab
+
+Press Enter.
+
+Step 9: Output
+
+Received Multicast Message :
+Welcome to CN Lab
+
+==========================================================
+Difference Between Broadcast and Multicast
+==========================================================
+
+Broadcast:
+1. Sends data to all devices.
+2. Uses address 255.255.255.255.
+3. Higher network traffic.
+4. Less efficient.
+
+Multicast:
+1. Sends data to selected group only.
+2. Uses addresses 224.0.0.0 to 239.255.255.255.
+3. Lower network traffic.
+4. More efficient.

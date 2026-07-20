@@ -1,0 +1,89 @@
+/*****************************************************************
+                    MULTICAST SENDER
+        File Name : multicast_sender.c
+*****************************************************************/
+
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+#include <sys/socket.h>
+
+int main()
+{
+    int sock;
+    struct sockaddr_in group;
+    char message[100];
+
+    // Create UDP Socket
+    sock = socket(AF_INET, SOCK_DGRAM, 0);
+
+    // Multicast Group Information
+    group.sin_family = AF_INET;
+    group.sin_port = htons(5000);
+    group.sin_addr.s_addr = inet_addr("239.0.0.1");
+
+    // Input Message
+    printf("Enter Message : ");
+    fgets(message, sizeof(message), stdin);
+
+    // Send Multicast Message
+    sendto(sock, message, strlen(message), 0,
+           (struct sockaddr *)&group, sizeof(group));
+
+    printf("\nMulticast Message Sent Successfully.\n");
+
+    close(sock);
+
+    return 0;
+}
+
+
+/*****************************************************************
+                   MULTICAST RECEIVER
+        File Name : multicast_receiver.c
+*****************************************************************/
+
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+#include <sys/socket.h>
+
+int main()
+{
+    int sock;
+    struct sockaddr_in server;
+    struct ip_mreq group;
+    char buffer[100];
+
+    // Create UDP Socket
+    sock = socket(AF_INET, SOCK_DGRAM, 0);
+
+    // Server Information
+    server.sin_family = AF_INET;
+    server.sin_port = htons(5000);
+    server.sin_addr.s_addr = htonl(INADDR_ANY);
+
+    // Bind Socket
+    bind(sock, (struct sockaddr *)&server, sizeof(server));
+
+    // Join Multicast Group
+    group.imr_multiaddr.s_addr = inet_addr("239.0.0.1");
+    group.imr_interface.s_addr = htonl(INADDR_ANY);
+
+    setsockopt(sock,
+               IPPROTO_IP,
+               IP_ADD_MEMBERSHIP,
+               &group,
+               sizeof(group));
+
+    // Receive Multicast Message
+    recvfrom(sock, buffer, sizeof(buffer), 0, NULL, NULL);
+
+    printf("\nReceived Multicast Message : %s\n", buffer);
+
+    close(sock);
+
+    return 0;
+}

@@ -1,0 +1,129 @@
+===========================================
+Q1. STATIC IP CONFIGURATION (WINDOWS)
+===========================================
+
+Aim:
+Configure a static IP address and verify network connectivity.
+
+-------------------------------------------
+Step 1: Configure Static IP
+-------------------------------------------
+
+Open:
+Control Panel
+→ Network and Sharing Center
+→ Change Adapter Settings
+
+Right-click Ethernet
+→ Properties
+
+Select:
+Internet Protocol Version 4 (TCP/IPv4)
+→ Properties
+
+Choose:
+Use the following IP address
+
+IP Address      : 192.168.1.10
+Subnet Mask     : 255.255.255.0
+Default Gateway : 192.168.1.1
+
+Preferred DNS   : 8.8.8.8
+Alternate DNS   : 8.8.4.4
+
+Click OK.
+
+-------------------------------------------
+Step 2: Verify Configuration
+-------------------------------------------
+
+Open Command Prompt.
+
+Display IP Configuration
+
+ipconfig
+
+Display MAC Address
+
+getmac
+
+Trace Route
+
+tracert google.com
+
+Check DNS Resolution
+
+nslookup google.com
+
+-------------------------------------------
+Step 3: Test Connectivity
+-------------------------------------------
+
+Ping Default Gateway
+
+ping 192.168.1.1
+
+Ping Google DNS
+
+ping 8.8.8.8
+
+Ping Website
+
+ping google.com
+
+-------------------------------------------
+Expected Output
+-------------------------------------------
+
+ipconfig
+Displays IP Address, Subnet Mask and Gateway.
+
+getmac
+Displays MAC Address.
+
+tracert google.com
+Displays the route to Google.
+
+nslookup google.com
+Displays the DNS server and resolved IP address.
+
+ping
+Reply from...
+Packets: Sent = 4
+Received = 4
+Lost = 0
+
+-------------------------------------------
+Viva Questions
+-------------------------------------------
+
+What is an IP Address?
+An IP address uniquely identifies a device on a network.
+
+What is a Subnet Mask?
+It identifies the network and host portions of an IP address.
+
+What is a Default Gateway?
+It is the router used to reach other networks.
+
+What is a DNS Server?
+It converts domain names into IP addresses.
+
+What is ping?
+It checks whether a destination host is reachable.
+
+What is ipconfig?
+It displays the current TCP/IP configuration.
+
+What is tracert?
+It shows the path taken by packets to a destination.
+
+What is getmac?
+It displays the MAC address of the network adapter.
+
+What is nslookup?
+It queries the DNS server to resolve domain names.
+
+===========================================
+End of Practical
+===========================================

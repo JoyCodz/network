@@ -1,0 +1,83 @@
+/*****************************************************************
+                    BROADCAST SENDER
+        File Name : broadcast_sender.c
+*****************************************************************/
+
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+#include <sys/socket.h>
+
+int main()
+{
+    int sock;
+    int broadcastEnable = 1;
+    struct sockaddr_in server;
+    char message[100];
+
+    // Create UDP Socket
+    sock = socket(AF_INET, SOCK_DGRAM, 0);
+
+    // Enable Broadcast
+    setsockopt(sock, SOL_SOCKET, SO_BROADCAST,
+               &broadcastEnable, sizeof(broadcastEnable));
+
+    // Server Information
+    server.sin_family = AF_INET;
+    server.sin_port = htons(5000);
+    server.sin_addr.s_addr = inet_addr("255.255.255.255");
+
+    // Input Message
+    printf("Enter Message : ");
+    fgets(message, sizeof(message), stdin);
+
+    // Send Broadcast Message
+    sendto(sock, message, strlen(message), 0,
+           (struct sockaddr *)&server, sizeof(server));
+
+    printf("\nBroadcast Message Sent Successfully.\n");
+
+    close(sock);
+
+    return 0;
+}
+
+
+/*****************************************************************
+                   BROADCAST RECEIVER
+       File Name : broadcast_receiver.c
+*****************************************************************/
+
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+#include <sys/socket.h>
+
+int main()
+{
+    int sock;
+    struct sockaddr_in server;
+    char buffer[100];
+
+    // Create UDP Socket
+    sock = socket(AF_INET, SOCK_DGRAM, 0);
+
+    // Server Information
+    server.sin_family = AF_INET;
+    server.sin_port = htons(5000);
+    server.sin_addr.s_addr = INADDR_ANY;
+
+    // Bind Socket
+    bind(sock, (struct sockaddr *)&server, sizeof(server));
+
+    // Receive Message
+    recvfrom(sock, buffer, sizeof(buffer), 0, NULL, NULL);
+
+    printf("\nReceived Broadcast Message : %s\n", buffer);
+
+    close(sock);
+
+    return 0;
+}

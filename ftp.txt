@@ -1,0 +1,103 @@
+=========================
+FTP SERVER (Packet Tracer)
+=========================
+
+Topology:
+PC ---- Switch ---- Server
+
+IP Configuration
+
+Server
+IP Address : 192.168.1.1
+Subnet Mask : 255.255.255.0
+Gateway : 192.168.1.1
+
+PC
+IP Address : 192.168.1.2
+Subnet Mask : 255.255.255.0
+Gateway : 192.168.1.1
+
+-------------------------
+FTP Configuration
+-------------------------
+
+Server
+→ Services
+→ FTP
+→ FTP = ON
+
+Create User
+
+Username : cse
+Password : 1234
+Permission : RWDNL
+Click Add
+
+(Optional)
+
+Username : aiml
+Password : 1234
+Permission : R
+Click Add
+
+-------------------------
+Verification
+-------------------------
+
+PC
+→ Desktop
+→ Text Editor
+Create file:
+test.txt
+
+Desktop
+→ Command Prompt
+
+ping 192.168.1.1
+
+ftp 192.168.1.1
+
+Username : cse
+Password : 1234
+
+dir
+
+put test.txt
+
+dir
+
+get test.txt
+
+quit
+
+-------------------------
+Important FTP Commands
+-------------------------
+
+ftp <server_ip>
+dir
+put filename
+get filename
+quit
+
+-------------------------
+Viva
+-------------------------
+
+FTP = File Transfer Protocol
+
+Purpose:
+Transfer files between client and server.
+
+Default Port:
+21
+
+Permissions:
+R = Read
+W = Write
+D = Delete
+N = Rename
+L = List
+
+Examples:
+Apache FTP, FileZilla Server, vsftpd

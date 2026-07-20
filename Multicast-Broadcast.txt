@@ -1,0 +1,130 @@
+#Broadcast Sender
+
+#include<stdio.h>
+#include<string.h>
+#include<arpa/inet.h>
+#include<sys/socket.h>
+
+int main()
+{
+    int sockfd;
+    int broadcast = 1;
+
+    struct sockaddr_in addr;
+
+    sockfd = socket(AF_INET, SOCK_DGRAM, 0);
+
+    setsockopt(sockfd, SOL_SOCKET,
+               SO_BROADCAST,
+               &broadcast,
+               sizeof(broadcast));
+
+    addr.sin_family = AF_INET;
+    addr.sin_port = htons(8080);
+    addr.sin_addr.s_addr = inet_addr("255.255.255.255");
+
+    char msg[] = "Hello Network";
+
+    sendto(sockfd, msg, strlen(msg), 0,
+           (struct sockaddr*)&addr,
+           sizeof(addr));
+
+    close(sockfd);
+
+    return 0;
+}
+
+#Multicast Sender
+
+#include<stdio.h>
+#include<string.h>
+#include<arpa/inet.h>
+#include<sys/socket.h>
+
+int main()
+{
+    int sockfd;
+
+    struct sockaddr_in group;
+
+    sockfd = socket(AF_INET,
+                    SOCK_DGRAM, 0);
+
+    group.sin_family = AF_INET;
+    group.sin_port = htons(8080);
+    group.sin_addr.s_addr =
+         inet_addr("224.1.1.1");
+
+    char msg[] = "Hello Multicast Group";
+
+    sendto(sockfd, msg,
+           strlen(msg), 0,
+           (struct sockaddr*)&group,
+           sizeof(group));
+
+    close(sockfd);
+
+    return 0;
+}
+
+#Multicast Receiver
+
+#include<stdio.h>
+#include<string.h>
+#include<arpa/inet.h>
+#include<sys/socket.h>
+
+int main()
+{
+    int sockfd;
+    char buffer[1024];
+
+    struct sockaddr_in addr;
+    struct ip_mreq mreq;
+
+    sockfd = socket(AF_INET,
+                    SOCK_DGRAM, 0);
+
+    addr.sin_family = AF_INET;
+    addr.sin_port = htons(8080);
+    addr.sin_addr.s_addr =
+          htonl(INADDR_ANY);
+
+    bind(sockfd,
+        (struct sockaddr*)&addr,
+        sizeof(addr));
+
+    mreq.imr_multiaddr.s_addr =
+          inet_addr("224.1.1.1");
+
+    mreq.imr_interface.s_addr =
+          htonl(INADDR_ANY);
+
+    setsockopt(sockfd,
+               IPPROTO_IP,
+               IP_ADD_MEMBERSHIP,
+               &mreq,
+               sizeof(mreq));
+
+    recv(sockfd,
+         buffer,
+         sizeof(buffer),
+         0);
+
+    printf("Received: %s\n",
+           buffer);
+
+    close(sockfd);
+
+    return 0;
+}
+
+| Feature          | Broadcast Socket  | Multicast Socket  |
+| ---------------- | ----------------- | ----------------- |
+| Communication    | One-to-All        | One-to-Many       |
+| Receivers        | All Hosts         | Selected Group    |
+| Address          | Broadcast Address | Multicast Address |
+| Bandwidth Usage  | High              | Low               |
+| Efficiency       | Less Efficient    | More Efficient    |
+| Protocol         | UDP               | UDP               |
+| Group Membership | Not Required      | Required          |
